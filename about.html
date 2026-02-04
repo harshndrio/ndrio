@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us — NDRIO</title>
+  <meta name="description"
+    content="Learn about NDRIO's mission, vision, and commitment to empowering students through research, education, and innovation." />
+  <meta name="keywords" content="about NDRIO, mission, vision, education, research, innovation" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ndrio.org/about.html" />
+  <meta property="og:title" content="About Us — NDRIO" />
+  <meta property="og:description"
+    content="Learn about NDRIO's mission, vision, and commitment to empowering students through research, education, and innovation." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./logo/NDRIO_LOGO.png" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./assets/styles.css" />
+
+  <!-- Additional Mobile Menu Styles -->
+  <style>
+    .nav-link {
+      @apply text-slate-700 hover:text-teal-600 font-medium transition-colors duration-200;
+    }
+
+    .dropdown-link {
+      @apply block px-4 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-50 transition-colors duration-200;
+    }
+
+    .btn-primary {
+      @apply bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200;
+    }
+
+    .btn-secondary {
+      @apply bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold px-6 py-3 rounded-lg transition-colors duration-200;
+    }
+
+    /* Ensure mobile menu is properly positioned */
+    @media (max-width: 1023px) {
+      nav {
+        position: relative;
+      }
+
+      /* Ensure hamburger button is visible */
+      .lg\\:hidden {
+        display: block !important;
+      }
+
+      /* Ensure mobile menu appears properly */
+      nav[x-data] {
+        position: relative;
+      }
+    }
+
+    /* Ensure navbar starts transparent */
+    nav {
+      background-color: transparent;
+      backdrop-filter: none;
+    }
+
+    /* Ensure navbar text is visible when transparent */
+    nav:not(.bg-white\/95) .nav-link {
+      color: #1e293b;
+      /* slate-800 */
+      font-weight: 500;
+    }
+
+    nav:not(.bg-white\/95) .text-black {
+      color: #1e293b !important;
+    }
+
+    nav:not(.bg-white\/95) .text-gray-500 {
+      color: #64748b !important;
+      /* slate-500 */
+    }
+
+    /* Mobile menu button styling */
+    .lg\\:hidden button {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ensure mobile menu pushes content down */
+    nav {
+      position: fixed !important;
+    }
+
+    /* When mobile menu is open, add margin to main content */
+    body.mobile-menu-open {
+      margin-top: 0;
+    }
+
+    /* Mobile menu positioning */
+    nav .lg\\:hidden[x-show="true"] {
+      position: relative;
+      z-index: 40;
+    }
+
+    /* Adjust main content when mobile menu is open */
+    body.mobile-menu-open main {
+      margin-top: 0;
+    }
+
+    /* Ensure mobile menu appears above content */
+    nav .lg\\:hidden.absolute {
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 40 !important;
+    }
+  </style>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Alpine.js -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="font-sans text-slate-800 overflow-x-hidden">
+  <!-- Scroll Progress Bar -->
+  <!-- <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-50">
+    <div class="scroll-progress h-full bg-gradient-to-r from-teal-500 to-cyan-500 transition-all duration-300" style="width: 0%"></div>
+  </div> -->
+
+
+  
+  <!-- Modern Navbar with Alpine.js -->
+  <nav x-data="navbar()" x-init="init()" :class="scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="./index.html" class="flex items-center space-x-1 lg:space-x-1 group">
+            <img src="./logo/NDRIO_LOGO.png" alt="NDRIO"
+              class="h-8 lg:h-12 w-auto transition-transform duration-300 group-hover:scale-110" />
+            <div class="flex flex-col justify-center">
+              <div class="font-bold text-lg lg:text-2xl tracking-wide text-slate-900 leading-tight">NDRIO</div>
+              <div class="text-xs lg:text-sm text-slate-600 font-light leading-tight">Navindhara Research & IT
+                Organization</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <!-- Home -->
+          <a href="./index.html" class="nav-link">Home</a>
+
+          <!-- About Dropdown -->
+          <div class="relative" @mouseenter="showAbout = true" @mouseleave="showAbout = false">
+            <a href="./about.html" class="nav-link flex items-center space-x-1" @click.stop>
+              <span>About</span>
+              <button @click.prevent="showAbout = !showAbout" class="ml-1">
+                <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                  :class="showAbout ? 'rotate-180' : ''"></i>
+              </button>
+            </a>
+
+            <div x-show="showAbout" x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+              x-transition:leave-end="opacity-0 translate-y-1"
+              class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-slate-100 py-2">
+              <a href="./about.html#mission" class="dropdown-link">Our Mission</a>
+              <a href="./about.html#vision" class="dropdown-link">Our Vision</a>
+              <a href="./about.html#core-values" class="dropdown-link">Our Core Values</a>
+              <a href="./about.html#our-founders" class="dropdown-link">Our Founders</a>
+              <a href="./about.html#Recognition-Partnerships" class="dropdown-link">Recognition & Partnerships</a>
+            </div>
+          </div>
+
+          <!-- Programs Dropdown -->
+          <div class="relative" @mouseenter="showPrograms = true" @mouseleave="showPrograms = false">
+            <a href="./programs.html" class="nav-link flex items-center space-x-1" @click.stop>
+              <span>Programs</span>
+              <button @click.prevent="showPrograms = !showPrograms" class="ml-1">
+                <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                  :class="showPrograms ? 'rotate-180' : ''"></i>
+              </button>
+            </a>
+
+            <div x-show="showPrograms" x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+              x-transition:leave-end="opacity-0 translate-y-1"
+              class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-slate-100 py-2">
+              <a href="./programs.html#research" class="dropdown-link">Advanced Research</a>
+              <a href="./programs.html#iit" class="dropdown-link">Direct Pathway to IITs</a>
+              <a href="./programs.html#skills" class="dropdown-link">Skill Development</a>
+              <a href="./programs.html#incubation" class="dropdown-link">Incubation</a>
+              <a href="./programs.html#government" class="dropdown-link">Govt. Partnerships</a>
+              <a href="./programs.html#innovation-hub" class="dropdown-link">Innovation Hub</a>
+              <!-- <div class="border-t border-slate-100 my-1"></div>
+              <a href="./survey.html" class="dropdown-link">Survey Insights</a>
+              <a href="#news" class="dropdown-link">News & Events</a> -->
+            </div>
+          </div>
+
+            
+          <!-- Regular Links -->
+          <a href="./gallery.html" class="nav-link">Gallery</a>
+          
+          <!-- Careers Dropdown -->
+          <div class="relative" @mouseenter="showCareers = true" @mouseleave="showCareers = false">
+            <a href="./career.html" class="nav-link flex items-center space-x-1" @click.stop>
+              <span>Careers</span>
+              <button @click.prevent="showCareers = !showCareers" class="ml-1">
+                <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                  :class="showCareers ? 'rotate-180' : ''"></i>
+              </button>
+            </a>
+
+            <div x-show="showCareers" x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+              x-transition:leave-end="opacity-0 translate-y-1"
+              class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-slate-100 py-2">
+              <a href="./Faculty/faculty.html" class="dropdown-link">Faculty & Mentors</a>
+              <a href="./survey.html" class="dropdown-link">Survey</a>
+            </div>
+          </div>
+          
+          <a href="./contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <!-- Apply Now Button & Mobile Menu -->
+        <div class="flex items-center space-x-4">
+          <!-- Apply Now Button -->
+          <a href="./LoginPage.html" class="hidden lg:inline-flex btn-primary glow-effect px-3">
+            Login / Register
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button @click="mobileMenuOpen = !mobileMenuOpen"
+            class="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors">
+            <div class="w-6 h-6 flex flex-col justify-center items-center">
+              <span :class="mobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''"
+                class="block w-6 h-0.5 bg-slate-600 transition-all duration-300"></span>
+              <span :class="mobileMenuOpen ? 'opacity-0' : ''"
+                class="block w-6 h-0.5 bg-slate-600 mt-1 transition-all duration-300"></span>
+              <span :class="mobileMenuOpen ? '-rotate-45 -translate-y-1.5' : ''"
+                class="block w-6 h-0.5 bg-slate-600 mt-1 transition-all duration-300"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="-translate-y-full opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-y-0 opacity-100"
+        x-transition:leave-end="-translate-y-full opacity-0"
+        class="lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200">
+        <div class="px-4 py-6 space-y-4">
+
+          <!-- Mobile Home -->
+          <a href="./index.html" class="block nav-link">Home</a>
+
+          <!-- Mobile About -->
+          <div>
+            <button @click="mobileAboutOpen = !mobileAboutOpen"
+              class="flex items-center justify-between w-full nav-link">
+              <span>About</span>
+              <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                :class="mobileAboutOpen ? 'rotate-180' : ''"></i>
+            </button>
+            <div x-show="mobileAboutOpen" x-collapse class="mt-2 ml-4 space-y-2">
+              <a href="./about.html#mission" class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Our
+                Mission</a>
+              <a href="./about.html#vision" class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Our
+                Vision</a>
+              <a href="./about.html#core-values"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Our Core Values</a>
+              <a href="./about.html#our-founders"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Our Founders</a>
+              <a href="./about.html#Recognition-Partnerships"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Recognition & Partnerships</a>
+            </div>
+          </div>
+
+          <!-- Mobile Programs -->
+          <div>
+            <button @click="mobileProgramsOpen = !mobileProgramsOpen"
+              class="flex items-center justify-between w-full nav-link">
+              <span>Programs</span>
+              <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                :class="mobileProgramsOpen ? 'rotate-180' : ''"></i>
+            </button>
+            <div x-show="mobileProgramsOpen" x-collapse class="mt-2 ml-4 space-y-2">
+              <a href="./programs.html#research"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Advanced Research</a>
+              <a href="./programs.html#iit"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Direct Pathway to IITs</a>
+              <a href="./programs.html#skills"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Skill Development</a>
+              <a href="./programs.html#incubation"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Incubation</a>
+              <a href="./programs.html#government"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Govt. Partnerships</a>
+              <a href="./programs.html#innovation-hub" class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Innovation Hub</a>
+              <!-- <div class="border-t border-slate-200 my-2 mx-2"></div>
+              <a href="./survey.html" class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Survey
+                Insights</a>
+              <a href="#news" class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">News & Events</a> -->
+            </div>
+          </div>  
+
+          <!-- Mobile Regular Links -->
+          <a href="./gallery.html" class="block nav-link">Gallery</a>
+          
+          <!-- Mobile Careers -->
+          <div>
+            <button @click="mobileCareersOpen = !mobileCareersOpen"
+              class="flex items-center justify-between w-full nav-link">
+              <span>Careers</span>
+              <i class="fas fa-chevron-down text-xs transition-transform duration-200"
+                :class="mobileCareersOpen ? 'rotate-180' : ''"></i>
+            </button>
+            <div x-show="mobileCareersOpen" x-collapse class="mt-2 ml-4 space-y-2">
+              <a href="./Faculty/faculty.html"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Faculty & Mentors</a>
+              <a href="./survey.html"
+                class="block py-2 text-slate-600 hover:text-teal-600 transition-colors">Survey</a>
+            </div>
+          </div>
+          
+          <a href="./contact.html" class="block nav-link">Contact</a>
+
+          <!-- Mobile Apply Button -->
+          <div class="pt-4">
+            <a href="./LoginPage.html" class="btn-primary w-full justify-center">Login / Register</a> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <main>
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-[60vh] flex items-center bg-gradient-to-br from-slate-50 via-teal-50/30 to-cyan-50/30 pt-24 lg:pt-28">
+      <!-- Background Elements -->
+      <!-- <div class="absolute inset-0 ">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-teal-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float animation-delay-1000"></div>
+      </div> -->
+
+      <div class="container relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="order-2 lg:order-1 text-center lg:text-left">
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 fade-in-observer"
+              data-animate="fade-in-up">
+              About <span class="gradient-text">NDRIO</span>
+            </h1>
+
+            <h2 class="text-lg sm:text-xl font-semibold text-slate-700 mb-3 fade-in-observer animation-delay-100">
+              Navindhara Research & IT Organization
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-600 mb-4 leading-relaxed fade-in-observer animation-delay-200">
+              Founded in 2020, NDRIO began with a simple vision: to bridge the gap between academic excellence and
+              industry innovation. We noticed that many talented students struggled to access world-class research
+              opportunities and practical skill development.
+            </p>
+
+            <p class="text-base sm:text-lg text-slate-600 mb-6 leading-relaxed fade-in-observer animation-delay-300">
+              What started as a small initiative has now grown into a comprehensive platform used by thousands of
+              students and professionals worldwide. Our commitment to quality, accessibility, and performance remains at
+              the heart of everything we create.
+            </p>
+
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start fade-in-observer animation-delay-400">
+              <a href="./programs.html" class="btn-primary">
+                Explore Our Programs
+              </a>
+              <a href="./contact.html" class="btn-secondary">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Image -->
+          <div class="order-1 lg:order-2 fade-in-observer animation-delay-500" data-animate="fade-in-right">
+            <div class="relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-teal-500/20 to-cyan-500/20 rounded-2xl transform rotate-3 transition-all duration-300 group-hover:rotate-6 group-hover:scale-105">
+              </div>
+              <img src="./images/NDRIO-office.png" alt="Students collaborating in a modern learning environment"
+                class="relative rounded-2xl shadow-2xl w-full h-[300px] lg:h-[400px] object-cover transition-all duration-300 group-hover:scale-105 group-hover:shadow-3xl">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section-padding bg-white" id="story">
+      <div class="container">
+        <!-- Story Header -->
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Our <span class="gradient-text">Story</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            From humble beginnings to transforming educational landscapes - discover how NDRIO became a catalyst for
+            innovation and excellence.
+          </p>
+        </div>
+
+        <!-- Story Content -->
+        <div class="mx-auto mb-16">
+          <div class="space-y-6 text-lg text-slate-600 leading-relaxed fade-in-observer" data-animate="fade-in-up">
+            <p>
+              Founded in 2020, NDRIO began with a revolutionary vision: to bridge the gap between academic excellence
+              and industry innovation. We recognized that talented students across India lacked access to world-class
+              research opportunities and practical skill development programs.
+            </p>
+            <p>
+              What started as a small educational initiative has now evolved into a comprehensive ecosystem serving
+              thousands of students and professionals worldwide. Our commitment to quality education, cutting-edge
+              research, and sustainable innovation remains at the heart of everything we create.
+            </p>
+            <p>
+              Today, NDRIO stands as a testament to what's possible when passion meets purpose. We've helped launch
+              countless careers, fostered breakthrough innovations, and built a thriving community that spans across
+              continents, making quality education accessible to all.
+            </p>
+          </div>
+        </div>
+
+        <!-- Key Highlights -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <!-- Research Excellence -->
+          <div class="card floating-card text-center fade-in-observer" data-animate="fade-in-up">
+            <div class="card-content">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-microscope text-white text-2xl"></i>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-slate-900 mb-2">Research Excellence</h3>
+              <p class="text-slate-600 text-sm">
+                Pioneering cutting-edge research in technology, science, and innovation with world-class facilities and
+                mentorship.
+              </p>
+            </div>
+          </div>
+
+          <!-- Industry Integration -->
+          <div class="card floating-card text-center fade-in-observer animation-delay-200" data-animate="fade-in-up">
+            <div class="card-content">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-industry text-white text-2xl"></i>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-slate-900 mb-2">Industry Integration</h3>
+              <p class="text-slate-600 text-sm">
+                Seamless connection between academic learning and real-world applications through industry partnerships
+                and internships.
+              </p>
+            </div>
+          </div>
+
+          <!-- Student Empowerment -->
+          <div class="card floating-card text-center fade-in-observer animation-delay-400" data-animate="fade-in-up">
+            <div class="card-content">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user-graduate text-white text-2xl"></i>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-slate-900 mb-2">Student Empowerment</h3>
+              <p class="text-slate-600 text-sm">
+                Empowering students with practical skills, critical thinking abilities, and leadership qualities for
+                future success.
+              </p>
+            </div>
+          </div>
+
+          <!-- Global Impact -->
+          <div class="card floating-card text-center fade-in-observer animation-delay-600" data-animate="fade-in-up">
+            <div class="card-content">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-globe-americas text-white text-2xl"></i>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-slate-900 mb-2">Global Impact</h3>
+              <p class="text-slate-600 text-sm">
+                Creating positive impact on society through sustainable solutions, community engagement, and social
+                responsibility.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Milestones -->
+    <section class="py-16 sm:py-20 bg-slate-50" id="milestones">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Key <span class="gradient-text">Milestones</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            Journey through our remarkable achievements and transformative moments that shaped NDRIO into what it is
+            today.
+          </p>
+        </div>
+
+        <!-- Milestones Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8  mx-auto">
+          <!-- 2020 -->
+          <div class="text-center fade-in-observer" data-animate="fade-in-up">
+            <div
+              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-200 h-full">
+              <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-rocket text-white text-xl"></i>
+              </div>
+              <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <span class="text-teal-600 font-bold text-lg">2020</span>
+              </div>
+              <h4 class="font-heading text-lg font-bold text-slate-900 mb-3">NDRIO Founded</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Launched with our first research initiative, establishing the foundation for innovative education and
+                cutting-edge research programs.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2021 -->
+          <div class="text-center fade-in-observer animation-delay-200" data-animate="fade-in-up">
+            <div
+              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-200 h-full">
+              <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-graduation-cap text-white text-xl"></i>
+              </div>
+              <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <span class="text-orange-600 font-bold text-lg">2021</span>
+              </div>
+              <h4 class="font-heading text-lg font-bold text-slate-900 mb-3">IIT Pathway Program</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Launched our flagship Direct Pathway to IITs program, opening doors for thousands of aspiring students
+                to premier institutions.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2022 -->
+          <div class="text-center fade-in-observer animation-delay-400" data-animate="fade-in-up">
+            <div
+              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-200 h-full">
+              <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-handshake text-white text-xl"></i>
+              </div>
+              <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <span class="text-green-600 font-bold text-lg">2022</span>
+              </div>
+              <h4 class="font-heading text-lg font-bold text-slate-900 mb-3">Strategic Partnerships</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Established key government partnerships and launched our state-of-the-art incubation center for emerging
+                startups and innovations.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2024 -->
+          <div class="text-center fade-in-observer animation-delay-600" data-animate="fade-in-up">
+            <div
+              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-200 h-full">
+              <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i class="fas fa-users text-white text-xl"></i>
+              </div>
+              <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <span class="text-purple-600 font-bold text-lg">2024</span>
+              </div>
+              <h4 class="font-heading text-lg font-bold text-slate-900 mb-3">10,000+ Students</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Reached a historic milestone with over 10,000 students enrolled across all our programs, making quality
+                education accessible nationwide.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section-padding bg-white" id="mission">
+      <div class="container">
+        <div class="mx-auto">
+          <!-- Section Header -->
+          <div class="text-center mb-16 fade-in-observer">
+
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              Our <span class="gradient-text">Mission</span>
+            </h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+              Empowering the next generation through innovative education, cutting-edge research, and transformative
+              opportunities.
+            </p>
+          </div>
+
+          <!-- Mission Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Mission Description -->
+            <div class="fade-in-observer" data-animate="fade-in-left">
+              <div class="space-y-6">
+                <p class="text-lg text-slate-600 leading-relaxed">
+                  To bridge the gap between academic excellence and industry innovation by providing world-class
+                  research opportunities, comprehensive skill development programs, and direct pathways to prestigious
+                  institutions like IITs.
+                </p>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                  We empower students and young professionals with cutting-edge research opportunities, practical skill
+                  development, and innovative pathways to excellence in science, technology, and entrepreneurship.
+                </p>
+
+                <!-- Mission Objectives -->
+                <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-6 mt-8">
+                  <h3 class="font-heading text-xl font-bold text-slate-900 mb-4">Core Objectives</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                      <div class="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-graduation-cap text-white text-sm"></i>
+                      </div>
+                      <span class="text-slate-700 font-medium">Excellence in Education</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-cogs text-white text-sm"></i>
+                      </div>
+                      <span class="text-slate-700 font-medium">Skill Development</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-lightbulb text-white text-sm"></i>
+                      </div>
+                      <span class="text-slate-700 font-medium">Innovation & Research</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-10 h-10 bg-cyan-600 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-rocket text-white text-sm"></i>
+                      </div>
+                      <span class="text-slate-700 font-medium">Entrepreneurship</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mission Features -->
+            <div class="fade-in-observer animation-delay-200" data-animate="fade-in-right">
+              <div class="grid grid-cols-1 gap-6">
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-microscope text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Research Excellence</h4>
+                      <p class="text-slate-600">Fostering groundbreaking research in emerging technologies and
+                        scientific innovations.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-users text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Student-Centric Approach</h4>
+                      <p class="text-slate-600">Personalized learning experiences tailored to individual strengths and
+                        career aspirations.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-handshake text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Industry Partnerships</h4>
+                      <p class="text-slate-600">Strong collaborations with leading companies and government
+                        organizations for practical exposure.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="section-padding bg-gradient-to-br from-slate-50 to-orange-50/30" id="vision">
+      <div class="container">
+        <div class="mx-auto">
+          <!-- Section Header -->
+          <div class="text-center mb-16 fade-in-observer">
+
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              Our <span class="gradient-text">Vision</span>
+            </h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+              Creating a future where innovation meets impact, transforming education and shaping tomorrow's leaders.
+            </p>
+          </div>
+
+          <!-- Vision Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Vision Features -->
+            <div class="order-2 lg:order-1 fade-in-observer" data-animate="fade-in-left">
+              <div class="grid grid-cols-1 gap-6">
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-globe text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Global Leadership</h4>
+                      <p class="text-slate-600">Becoming India's premier educational institution recognized worldwide
+                        for excellence and innovation.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-seedling text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Sustainable Development</h4>
+                      <p class="text-slate-600">Creating solutions that address global challenges while promoting
+                        environmental sustainability.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-white rounded-xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <i class="fas fa-network-wired text-white text-lg"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg text-slate-900 mb-2">Innovation Ecosystem</h4>
+                      <p class="text-slate-600">Building a thriving ecosystem where ideas flourish and transform into
+                        impactful solutions.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vision Description -->
+            <div class="order-1 lg:order-2 fade-in-observer animation-delay-200" data-animate="fade-in-right">
+              <div class="space-y-6">
+                <p class="text-lg text-slate-600 leading-relaxed">
+                  To become India's premier educational institution that bridges the gap between academic excellence and
+                  industry requirements, creating an ecosystem of innovation, entrepreneurship, and sustainable
+                  development.
+                </p>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                  We envision a future where every student has access to world-class education, cutting-edge research
+                  opportunities, and the tools needed to transform their ideas into impactful solutions for society.
+                </p>
+
+                <!-- Vision Goals -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 mt-8">
+                  <h3 class="font-heading text-xl font-bold text-slate-900 mb-4">Future Goals</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-center">
+                      <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                      <span class="text-slate-700">Innovation-driven learning environment</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-2 h-2 bg-red-500 rounded-full mr-3"></div>
+                      <span class="text-slate-700">Global impact through local solutions</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-2 h-2 bg-orange-600 rounded-full mr-3"></div>
+                      <span class="text-slate-700">Transforming ideas into reality</span>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="w-2 h-2 bg-red-600 rounded-full mr-3"></div>
+                      <span class="text-slate-700">Fostering next-generation leaders</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Core Values -->
+    <section id="core-values" class="section-padding bg-gradient-to-br from-slate-50 to-teal-50/30">
+      <div class="container">
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Our Core <span class="gradient-text">Values</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            These fundamental principles guide every aspect of our educational approach and institutional culture.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Excellence -->
+          <div class="card floating-card fade-in-observer" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-star text-white text-2xl"></i>
+              </div>
+              <h3 class="card-title text-center">Excellence</h3>
+              <p class="card-text text-center">
+                Pursuing the highest standards in education, research, and student outcomes while continuously improving
+                our programs and services.
+              </p>
+            </div>
+          </div>
+
+          <!-- Innovation -->
+          <div class="card floating-card fade-in-observer animation-delay-200" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-lightbulb text-white text-2xl"></i>
+              </div>
+              <h3 class="card-title text-center">Innovation</h3>
+              <p class="card-text text-center">
+                Encouraging creative thinking, breakthrough research, and novel approaches to solving complex challenges
+                in science and technology.
+              </p>
+            </div>
+          </div>
+
+          <!-- Integrity -->
+          <div class="card floating-card fade-in-observer animation-delay-400" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-shield-alt text-white text-2xl"></i>
+              </div>
+              <h3 class="card-title text-center">Integrity</h3>
+              <p class="card-text text-center">
+                Maintaining the highest ethical standards in all our operations, research practices, and interactions
+                with students and partners.
+              </p>
+            </div>
+          </div>
+
+          <!-- Collaboration -->
+          <div class="card floating-card fade-in-observer animation-delay-600" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="card-title text-center">Collaboration</h3>
+              <p class="card-text text-center">
+                Building strong partnerships with industry, academia, and government to create synergistic opportunities
+                for growth and impact.
+              </p>
+            </div>
+          </div>
+
+          <!-- Empowerment -->
+          <div class="card floating-card fade-in-observer animation-delay-800" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="card-title text-center">Empowerment</h3>
+              <p class="card-text text-center">
+                Enabling students to discover their potential, develop critical skills, and become confident leaders in
+                their chosen fields.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sustainability -->
+          <div class="card floating-card fade-in-observer animation-delay-1000" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-20 h-20 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"></path>
+                </svg>
+              </div>
+              <h3 class="card-title text-center">Sustainability</h3>
+              <p class="card-text text-center">
+                Promoting environmental consciousness and sustainable practices in research, operations, and curriculum
+                development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Key Statistics -->
+    <section class="section-padding bg-gradient-to-br from-slate-50 to-teal-50/30" id="statistics">
+      <div class="container">
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Impact <span class="gradient-text">by Numbers</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            Our commitment to excellence is reflected in the measurable impact we've made on students and the broader
+            educational landscape.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Stat 1 -->
+          <div class="card floating-card fade-in-observer" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-users text-white text-2xl"></i>
+              </div>
+              <div class="text-4xl font-bold text-slate-900 mb-2">10+</div>
+              <div class="text-slate-600 font-semibold">Students Enrolled</div>
+              <div class="text-sm text-slate-500 mt-1">Across all programs</div>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="card floating-card fade-in-observer animation-delay-200" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-graduation-cap text-white text-2xl"></i>
+              </div>
+              <div class="text-4xl font-bold text-slate-900 mb-2">95%</div>
+              <div class="text-slate-600 font-semibold">Success Rate</div>
+              <div class="text-sm text-slate-500 mt-1">IIT placements</div>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="card floating-card fade-in-observer animation-delay-400" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-rocket text-white text-2xl"></i>
+              </div>
+              <div class="text-4xl font-bold text-slate-900 mb-2">15+</div>
+              <div class="text-slate-600 font-semibold">Startups Incubated</div>
+              <div class="text-sm text-slate-500 mt-1">Since inception</div>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="card floating-card fade-in-observer animation-delay-600" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-handshake text-white text-2xl"></i>
+              </div>
+              <div class="text-4xl font-bold text-slate-900 mb-2">5+</div>
+              <div class="text-slate-600 font-semibold">Industry Partners</div>
+              <div class="text-sm text-slate-500 mt-1">Government & private</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section-padding bg-white" id="our-founders">
+      <div class="container">
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Our <span class="gradient-text">Founders</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            Meet the visionary leaders who are driving NDRIO's mission to transform education and research.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          <!-- Leader 1 -->
+          <div class="card floating-card fade-in-observer" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div class="w-32 h-32  rounded-full flex items-center justify-center mx-auto mb-6">
+                <img src="./images/arpit.jpg" alt="Arpit Mishra" class="w-full h-full object-cover rounded-full">
+              </div>
+              <h3 class="card-title text-center">Arpit Mishra</h3>
+              <p class="text-teal-600 font-semibold mb-3">Founder & CEO</p>
+              <p class="card-text text-center mb-4">
+                Ph.D. scholar in Computer Science at the University of Edinburgh. Visionary leader driving innovation
+                across industry, defence, and biomedical domains. Founder & CEO of NDRIO, with a strong commitment to
+                impactful research and technology.
+              </p>
+              <div class="flex justify-center gap-4">
+                <!-- LinkedIn -->
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#" class="text-slate-400 hover:text-pink-500 transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                  </svg>
+                </a>
+                <!-- Twitter/X -->
+                <a href="#" class="text-slate-400 hover:text-black transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leader 2 -->
+          <div class="card floating-card fade-in-observer animation-delay-200" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div class="w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6">
+                <img src="./images/abhineet.jpg" alt="Abhineet" class="w-full h-full object-cover rounded-full">
+              </div>
+              <h3 class="card-title text-center">Abhineet Chaubey</h3>
+              <p class="text-orange-600 font-semibold mb-3">Founder & CTO</p>
+              <p class="card-text text-center mb-4">
+                Ph.D. scholar at IIT Delhi–University of Queensland Joint Program, specializing in blockchain-based
+                energy systems. Founder & CTO of NDRIO, applying AI and ML expertise to real-world innovation. Former
+                SDE at Amazon.
+              </p>
+              <div class="flex justify-center gap-4">
+                <!-- LinkedIn -->
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#" class="text-slate-400 hover:text-pink-500 transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                  </svg>
+                </a>
+                <!-- Twitter/X -->
+                <a href="#" class="text-slate-400 hover:text-black transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leader 3 -->
+          <!-- <div class="card floating-card fade-in-observer animation-delay-400" data-animate="fade-in-up">
+            <div class="card-content text-center">
+              <div
+                class="w-32 h-32 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="text-white text-4xl font-bold">RK</span>
+              </div>
+              <h3 class="card-title text-center">Rajesh Kumar</h3>
+              <p class="text-green-600 font-semibold mb-3">Head of Operations</p>
+              <p class="card-text text-center mb-4">
+                Operations expert with 15+ years in educational administration. Specializes in scaling educational
+                programs and ensuring operational excellence.
+              </p>
+              <div class="flex justify-center gap-4">
+                <a href="#" class="text-slate-400 hover:text-green-600">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-green-600">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Recognition & Partnerships -->
+    <section class="section-padding bg-gradient-to-br from-slate-50 to-teal-50/30" id="Recognition-Partnerships">
+      <div class="container">
+        <div class="text-center mb-16 fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Recognition & <span class="gradient-text">Partnerships</span>
+          </h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+            Our commitment to excellence has been recognized by leading institutions and organizations worldwide.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <!-- Recognitions -->
+          <div class="fade-in-observer" data-animate="fade-in-left">
+            <h3 class="font-heading text-2xl font-bold text-slate-900 mb-6">Awards & Recognition</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-sm">
+                <div
+                  class="w-12 h-12 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-lg flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z">
+                    </path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Excellence in Education Award</h4>
+                  <p class="text-sm text-slate-600">Ministry of Education, India - 2023</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-sm">
+                <div
+                  class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                    </path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Innovation Hub Recognition</h4>
+                  <p class="text-sm text-slate-600">Startup India Initiative - 2022</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-sm">
+                <div
+                  class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                    </path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Best Research Institution</h4>
+                  <p class="text-sm text-slate-600">National Research Foundation - 2021</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partnerships -->
+          <div class="fade-in-observer animation-delay-200" data-animate="fade-in-right">
+            <h3 class="font-heading text-2xl font-bold text-slate-900 mb-6">Key Partnerships</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-6 bg-white rounded-lg shadow-sm text-center">
+                <div
+                  class="w-16 h-16 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <span class="text-white font-bold text-lg">IIT</span>
+                </div>
+                <h4 class="font-semibold text-slate-900">IIT Delhi</h4>
+                <p class="text-sm text-slate-600">Research Partnership</p>
+              </div>
+
+              <div class="p-6 bg-white rounded-lg shadow-sm text-center">
+                <div
+                  class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <span class="text-white font-bold text-lg">MIT</span>
+                </div>
+                <h4 class="font-semibold text-slate-900">MIT</h4>
+                <p class="text-sm text-slate-600">Exchange Program</p>
+              </div>
+
+              <div class="p-6 bg-white rounded-lg shadow-sm text-center">
+                <div
+                  class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <span class="text-white font-bold text-lg">ISRO</span>
+                </div>
+                <h4 class="font-semibold text-slate-900">ISRO</h4>
+                <p class="text-sm text-slate-600">Space Research</p>
+              </div>
+
+              <div class="p-6 bg-white rounded-lg shadow-sm text-center">
+                <div
+                  class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <span class="text-white font-bold text-lg">DRDO</span>
+                </div>
+                <h4 class="font-semibold text-slate-900">DRDO</h4>
+                <p class="text-sm text-slate-600">Defense Technology</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-teal-600 to-cyan-600 text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0" style="background-image: url('');"></div>
+      </div>
+
+      <div class="container relative z-10">
+        <div class="text-center max-w-3xl mx-auto fade-in-observer">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-4">
+            Join Our Mission
+          </h2>
+          <p class="text-xl mb-8 text-teal-100">
+            Be part of the next generation of innovators and researchers. Start your journey with NDRIO today.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="./contact.html"
+              class="btn-primary bg-white text-teal-600 hover:bg-slate-100 text-lg px-8 py-4 transform hover:scale-105">
+              Get in Touch
+            </a>
+            <a href="./programs.html"
+              class="btn-primary bg-white text-teal-600 hover:bg-slate-100 text-lg px-8 py-4 transform hover:scale-105">
+              Explore Programs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <!-- Footer -->
+ <footer class="bg-slate-900 text-white"> 
+  <div class="container py-16">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <div class="flex items-center space-x-1 mb-6">
+          <img src="./logo/NDRIO_LOGO.png" alt="NDRIO" class="h-10 w-auto" />
+          <div class="flex flex-col">
+            <div class="font-bold text-xl tracking-wide text-white leading-tight">NDRIO</div>
+            <div class="text-xs text-slate-400 font-light leading-tight">Navindhara Research & IT Organization</div>
+          </div>
+        </div>
+        <p class="text-slate-300 mb-6 max-w-md">
+          NDRIO nurtures innovators through comprehensive research programs, IIT pathways, skill development, and
+          startup incubation. Empowering the next generation of leaders and entrepreneurs.
+        </p>
+        <div class="flex gap-4">
+          <a href="https://youtube.com/@navindhararesearchitorganizati?si=KOy_LdLp-Hw10diA" target="_blank" class="p-3 bg-slate-800 rounded-lg hover:bg-teal-600 transition-colors group">
+            <i class="fab fa-youtube text-lg group-hover:scale-110 transition-transform"></i>
+          </a>
+          <a href="https://www.facebook.com/share/1AraGXPKmZ/" target="_blank" class="p-3 bg-slate-800 rounded-lg hover:bg-teal-600 transition-colors group">
+            <i class="fab fa-facebook text-lg group-hover:scale-110 transition-transform"></i>
+          </a>
+          <a href="https://www.linkedin.com/company/navindhara-research-it-organisation/" target="_blank" class="p-3 bg-slate-800 rounded-lg hover:bg-teal-600 transition-colors group">
+            <i class="fab fa-linkedin text-lg group-hover:scale-110 transition-transform"></i>
+          </a>
+          <a href="https://www.instagram.com/ndrio.in?igsh=MWFqNmdwd3VjaW9xdA==" target="_blank" class="p-3 bg-slate-800 rounded-lg hover:bg-teal-600 transition-colors group">
+            <i class="fab fa-instagram text-lg group-hover:scale-110 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-white mb-4">Programs</h3>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li><a href="/programs.html#research" class="hover:text-white transition-colors">Advanced Research</a></li>
+          <li><a href="/programs.html#iit" class="hover:text-white transition-colors">Direct Pathway to IITs</a></li>
+          <li><a href="/programs.html#skills" class="hover:text-white transition-colors">Skill Development</a></li>
+          <li><a href="/programs.html#incubation" class="hover:text-white transition-colors">Incubation</a></li>
+          <li><a href="/programs.html#government" class="hover:text-white transition-colors">Government
+              Partnerships</a></li>
+          <li><a href="./programs.html#innovation-hub" class="hover:text-white transition-colors">Innovation Hub</a></li>  
+        </ul>
+      </div>  
+
+      <div>
+        <h3 class="font-semibold text-white mb-4">Resources</h3>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li><a href="./gallery.html" class="hover:text-white transition-colors">Gallery</a></li>
+          <li><a href="./about.html" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="./contact.html" class="hover:text-white transition-colors">Contact</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">News & Updates</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Events</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs lg:text-sm text-slate-400">
+      <p class="text-center md:text-left mb-4 md:mb-0">&copy; 2025 NDRIO. All rights reserved.</p>
+      <div class="flex flex-wrap gap-3 md:gap-6 justify-center md:justify-end">
+        <a href="./privacy-policy.html" class="hover:text-teal-400 transition-colors text-center">Privacy Policy</a>
+        <a href="./terms-of-service.html" class="hover:text-teal-400 transition-colors text-center">Terms of
+          Service</a>
+        <a href="./cookie-policy.html" class="hover:text-teal-400 transition-colors text-center">Cookie Policy</a>
+        <a href="./disclaimer.html" class="hover:text-teal-400 transition-colors text-center">Disclaimer</a>
+        <a href="./accessibility.html" class="hover:text-teal-400 transition-colors text-center">Accessibility</a>
+        <a href="./sitemap.html" class="hover:text-teal-400 transition-colors text-center">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- JavaScript -->
+  <script src="./js/main.js"></script>
+
+  <!-- Alpine.js Navbar Component -->
+  <script>
+    function navbar() {
+      return {
+        scrolled: false,
+        mobileMenuOpen: false,
+        showAbout: false,
+        showPrograms: false,
+        mobileAboutOpen: false,
+        mobileProgramsOpen: false,
+
+        init() {
+          // Handle scroll events
+          this.handleScroll();
+          window.addEventListener('scroll', () => this.handleScroll());
+
+          // Close mobile menu when clicking outside
+          document.addEventListener('click', (e) => {
+            if (!e.target.closest('[x-data="navbar()"]')) {
+              this.mobileMenuOpen = false;
+              this.mobileAboutOpen = false;
+              this.mobileProgramsOpen = false;
+            }
+          });
+
+          // Close mobile menu when window is resized to desktop
+          window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+              this.mobileMenuOpen = false;
+              this.mobileAboutOpen = false;
+              this.mobileProgramsOpen = false;
+            }
+          });
+        },
+
+        handleScroll() {
+          this.scrolled = window.scrollY > 20;
+        },
+
+        toggleMobileMenu() {
+          this.mobileMenuOpen = !this.mobileMenuOpen;
+          if (!this.mobileMenuOpen) {
+            this.mobileAboutOpen = false;
+            this.mobileProgramsOpen = false;
+          }
+
+          // Add/remove body class for mobile menu
+          if (this.mobileMenuOpen) {
+            document.body.classList.add('mobile-menu-open');
+          } else {
+            document.body.classList.remove('mobile-menu-open');
+          }
+        }
+      };
+    }
+
+
+
+    // Add scroll indicator
+    const scrollIndicator = document.createElement('div');
+    scrollIndicator.className = 'fixed bottom-8 right-4 w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white z-40 cursor-pointer hover:bg-teal-700 transition-colors';
+    scrollIndicator.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollIndicator.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Show/hide scroll indicator based on scroll position
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        scrollIndicator.style.opacity = '1';
+        scrollIndicator.style.pointerEvents = 'auto';
+      } else {
+        scrollIndicator.style.opacity = '0';
+        scrollIndicator.style.pointerEvents = 'none';
+      }
+    });
+
+    scrollIndicator.style.opacity = '0';
+    scrollIndicator.style.transition = 'opacity 0.3s ease';
+    document.body.appendChild(scrollIndicator);
+
+  </script>
+</body>
+
+</html>

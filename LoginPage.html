@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDRIO Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+    .logo-container { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .logo-container:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center relative font-sans p-4">
+
+  <!-- Background Image -->
+  <div class="absolute inset-0 bg-cover bg-center -z-10" style="background-image: url('https://i.ibb.co/6cjthm8H/bg.jpg');"></div>
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm -z-10"></div>
+
+  <!-- Login Card -->
+  <div id="mainCard" class="relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 rounded-3xl shadow-xl 
+              p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center
+              hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition">
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-3">
+      <a href="./index.html" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 border border-white/40 flex items-center justify-center shadow-md overflow-hidden logo-container">
+        <img src="./images/newimage.jpg" alt="NDRIO Logo" class="w-full h-full object-cover rounded-full">
+      </a>
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-2xl font-semibold mb-1">Welcome to NDRIO</h2>
+    <p class="text-sm text-gray-200 mb-3">Login to your account</p>
+
+    <!-- Form -->
+    <form action="#" class="space-y-2.5 text-left">
+      <div class="relative">
+        <label for="email" class="text-xs text-gray-300">Email</label>
+        <div class="relative mt-1">
+          <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input type="email" id="email" placeholder="Enter your email"
+            class="w-full pl-10 pr-3 py-2 bg-white/10 border border-white/30 rounded-lg 
+                   text-sm text-white placeholder-gray-300 focus:outline-none focus:border-cyan-400 transition">
+        </div>
+      </div>
+      <div class="relative">
+        <label for="password" class="text-xs text-gray-300">Password</label>
+        <div class="relative mt-1">
+          <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input type="password" id="password" placeholder="•••••••"
+            class="w-full pl-10 pr-10 py-2 bg-white/10 border border-white/30 rounded-lg 
+                   text-sm text-white placeholder-gray-300 focus:outline-none focus:border-purple-400 transition">
+          <i id="togglePassword" class="fa-solid fa-eye absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer hover:text-cyan-400 transition"></i>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-gray-300 flex-wrap gap-2">
+        <label class="flex items-center"><input type="checkbox" class="mr-2 accent-cyan-400"> Remember me</label>
+      <a href="#" id="forgotLink" class="text-pink-400 hover:underline">Forgot password?</a>
+
+      </div>
+      <button type="submit" class="w-full py-1.5 sm:py-2 rounded-lg border border-white/30 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-blue-500 hover:to-cyan-400 shadow-md transition text-white text-sm font-medium">
+        Log In
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="my-3 text-xs text-gray-300">Or continue as</div>
+    <div class="space-y-1">
+      <button id="studentBtn" class="w-full py-1.5 sm:py-2 rounded-lg border border-white/30 bg-gradient-to-r from-pink-400 to-rose-500 hover:from-rose-500 hover:to-pink-400 transition text-sm font-medium shadow-md">Student Login</button>
+      <button id="facultyBtn" class="w-full py-1.5 sm:py-2 rounded-lg border border-white/30 bg-gradient-to-r from-green-400 to-emerald-500 hover:from-emerald-500 hover:to-green-400 transition text-sm font-medium shadow-md">Faculty Login</button>
+      <button id="adminBtn" class="w-full py-1.5 sm:py-2 rounded-lg border border-white/30 bg-gradient-to-r from-orange-400 to-amber-500 hover:from-amber-500 hover:to-orange-400 transition text-sm font-medium shadow-md">Admin Login</button>
+    </div>
+
+    <!-- Sign Up -->
+    <div class="mt-4 text-xs text-gray-300">Don’t have an account? 
+      <button id="signupBtn" class="text-cyan-300 hover:underline">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- Student Form -->
+  <div id="studentForm" class="hidden relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 rounded-3xl shadow-xl p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center">
+    <h2 class="text-2xl font-semibold mb-3">Student Login</h2>
+    <form>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Student ID</label>
+        <input type="text" placeholder="Enter Student ID" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Password</label>
+        <input type="password" placeholder="Enter Password" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <button type="submit" class="w-full py-2 rounded-lg border border-white/30 bg-gradient-to-r from-pink-400 to-rose-500 hover:from-rose-500 hover:to-pink-400 transition text-sm font-medium shadow-md">Login as Student</button>
+    </form>
+    <button class="mt-3 text-xs text-cyan-300 hover:underline backBtn">← Back to Login</button>
+  </div>
+
+  <!-- Faculty Form -->
+  <div id="facultyForm" class="hidden relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 rounded-3xl shadow-xl p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center">
+    <h2 class="text-2xl font-semibold mb-3">Faculty Login</h2>
+    <form>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Faculty ID</label>
+        <input type="text" placeholder="Enter Faculty ID" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-green-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Password</label>
+        <input type="password" placeholder="Enter Password" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-green-400 outline-none">
+      </div>
+      <button type="submit" class="w-full py-2 rounded-lg border border-white/30 bg-gradient-to-r from-green-400 to-emerald-500 hover:from-emerald-500 hover:to-green-400 transition text-sm font-medium shadow-md">Login as Faculty</button>
+    </form>
+    <button class="mt-3 text-xs text-cyan-300 hover:underline backBtn">← Back to Login</button>
+  </div>
+
+  <!-- Admin Form -->
+  <div id="adminForm" class="hidden relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 rounded-3xl shadow-xl p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center">
+    <h2 class="text-2xl font-semibold mb-3">Admin Login</h2>
+    <form>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Admin ID</label>
+        <input type="text" placeholder="Enter Admin ID" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-orange-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Password</label>
+        <input type="password" placeholder="Enter Password" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-orange-400 outline-none">
+      </div>
+      <button type="submit" class="w-full py-2 rounded-lg border border-white/30 bg-gradient-to-r from-orange-400 to-amber-500 hover:from-amber-500 hover:to-orange-400 transition text-sm font-medium shadow-md">Login as Admin</button>
+    </form>
+    <button class="mt-3 text-xs text-cyan-300 hover:underline backBtn">← Back to Login</button>
+  </div>
+  <!-- Forgot Password Form (hidden by default) -->
+<div id="forgotForm" class="hidden relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 
+            rounded-3xl shadow-xl p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center">
+  <h2 class="text-2xl font-semibold mb-3">Forgot Password</h2>
+  <form>
+    <div class="mb-3 text-left">
+      <label class="text-xs text-gray-300">Email Address</label>
+      <input type="email" placeholder="Enter your registered email"
+        class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white 
+               focus:border-cyan-400 outline-none">
+    </div>
+    <button type="submit"
+      class="w-full py-2 rounded-lg border border-white/30 bg-gradient-to-r from-cyan-400 to-blue-500 
+             hover:from-blue-500 hover:to-cyan-400 transition text-sm font-medium shadow-md">
+      Reset Password
+    </button>
+    <p class="mt-3 text-xs">
+      Remembered your password? 
+      <button class="mt-3 text-xs text-cyan-300 hover:underline backBtn">← Back to Login</button>
+    </p>
+  </form>
+</div>
+
+  <!-- Sign Up Form -->
+  <div id="signupForm" class="hidden relative z-10 bg-white/10 backdrop-blur-lg border border-white/30 rounded-3xl shadow-xl p-5 sm:p-6 w-full max-w-md animate-fadeInUp text-white text-center">
+    <h2 class="text-2xl font-semibold mb-3">Create Account</h2>
+    <form>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Full Name</label>
+        <input type="text" placeholder="Enter Full Name" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Email</label>
+        <input type="email" placeholder="Enter Email" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Password</label>
+        <input type="password" placeholder="Enter Password" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <div class="mb-3 text-left"><label class="text-xs text-gray-300">Confirm Password</label>
+        <input type="password" placeholder="Confirm Password" class="w-full px-3 py-2 bg-white/10 border border-white/30 rounded-lg text-sm text-white focus:border-cyan-400 outline-none">
+      </div>
+      <button type="submit" class="w-full py-2 rounded-lg border border-white/30 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-blue-500 hover:to-cyan-400 transition text-sm font-medium shadow-md">Sign Up</button>
+    </form>
+    <button class="mt-3 text-xs text-cyan-300 hover:underline backBtn">← Back to Login</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+      togglePassword.classList.toggle("fa-eye");
+      togglePassword.classList.toggle("fa-eye-slash");
+    });
+
+    // Role buttons
+    const studentBtn = document.getElementById("studentBtn");
+    const facultyBtn = document.getElementById("facultyBtn");
+    const adminBtn = document.getElementById("adminBtn");
+    const signupBtn = document.getElementById("signupBtn");
+
+    const mainCard = document.getElementById("mainCard");
+    const studentForm = document.getElementById("studentForm");
+    const facultyForm = document.getElementById("facultyForm");
+    const adminForm = document.getElementById("adminForm");
+    const signupForm = document.getElementById("signupForm");
+
+    const backBtns = document.querySelectorAll(".backBtn");
+    const forgotLink = document.getElementById("forgotLink");
+const forgotForm = document.getElementById("forgotForm");
+
+
+    function hideAllForms() {
+      mainCard.classList.add("hidden");
+      studentForm.classList.add("hidden");
+      facultyForm.classList.add("hidden");
+      adminForm.classList.add("hidden");
+      signupForm.classList.add("hidden");
+    }
+
+    studentBtn.addEventListener("click", () => { hideAllForms(); studentForm.classList.remove("hidden"); });
+    facultyBtn.addEventListener("click", () => { hideAllForms(); facultyForm.classList.remove("hidden"); });
+    adminBtn.addEventListener("click", () => { hideAllForms(); adminForm.classList.remove("hidden"); });
+    signupBtn.addEventListener("click", () => { hideAllForms(); signupForm.classList.remove("hidden"); });
+
+    backBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        hideAllForms();
+        mainCard.classList.remove("hidden");
+      });
+    });
+
+   // Forgot Password
+
+
+forgotLink?.addEventListener("click", (e) => {
+  e.preventDefault();
+  hideAllForms();              // hide other forms
+  forgotForm.classList.remove("hidden"); // show forgot form
+});
+
+backToLogin?.addEventListener("click", (e) => {
+  e.preventDefault();
+  hideAllForms();              
+  mainCard.classList.remove("hidden");  // back to login
+});
+
+  </script>
+
+</body>
+</html>
